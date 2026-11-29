@@ -6,6 +6,14 @@
 // check /docs folder for information whatever i am making is writen in docs
 // folder
 
+void PutDigitSpriteInMemory() {
+
+  // we add digit sprite in reserve memory 0-79 as there is no interepreter
+  //  we can start from 0 as are program and system is interpreting the opcode
+  //  and executing it
+  memcpy(&chip8.Memory[0], DigitsSprite, sizeof(DigitsSprite));
+}
+
 void intializeChip8() {
 
   memset(&chip8, 0, sizeof(chip8));
@@ -14,6 +22,8 @@ void intializeChip8() {
                     // to load in memory . 0 - 511 are reserved for
                     // interpreter and system use in orignal system
                     // 0x200 mean 512
+
+  PutDigitSpriteInMemory();
 }
 
 int Check_RomSize_setMemory() {
@@ -96,6 +106,21 @@ void WhereToDraw() {
   chip8.Iregister--;
 }
 
+void f_InstrcutionDecode() {
+
+  unsigned char regIndex = (op_code & 0b0000111100000000) >> 8;
+
+  int action = (op_code & 0b0000000011111111);
+
+  switch (action) {
+  case 0x29:
+    // as each sprite is 5 length and we start form 0
+    chip8.Iregister = chip8.Registers[regIndex]*5;
+
+    break;
+  }
+}
+
 void NowDecode_Execute() {
 
   switch (op_code) {
@@ -107,6 +132,7 @@ void NowDecode_Execute() {
 
   char checkOpCode = op_code >> 12;
   int regIndex = 0;
+  unsigned char value;
 
   switch (checkOpCode) {
 
@@ -144,6 +170,25 @@ void NowDecode_Execute() {
     chip8.PC = op_code & 0b0000111111111111;
 
     break;
+
+  // skip instruction
+  case 0x3:
+
+    value = (op_code) & 0b0000000011111111;
+
+    regIndex = ((op_code) & 0b0000111100000000) >> 8;
+
+    if (value == chip8.Registers[regIndex]) {
+      chip8.PC += 2;
+    }
+
+    break;
+
+    // last byte determine the operation in this
+  case 0xf:
+    f_InstrcutionDecode();
+
+    break;
   }
 }
 
@@ -177,8 +222,11 @@ int main() {
     if (WindowShouldClose()) {
       break;
     }
-
+    // printf("%x\n", chip8.PC);
     getOPCODE();
+
+    // printf("%04x\n", op_code);
+
     NowDecode_Execute();
     DrawEveryThing();
 

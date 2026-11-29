@@ -1,0 +1,58 @@
+6000 // load reg[0]=00
+6100 // load reg[1]=00
+6200 //load reg[2]=00
+f229 // set a = digitSprite address of reg[2] here 29 means select font sprite
+d015 // draw x=reg[0], y=reg[1] , rows=5
+7005 // reg[0]+=5
+7201 // reg[2]+=1
+3208 //skip  next instruction if reg[2]==8
+1206 // jump to f229 instruction
+6000 //load reg[0]=00
+6108 //load reg[0]=08
+f229 // set a = digitSprite address of reg[2] here 29 means select font sprite
+d015 // draw x=reg[0], y=reg[1] , rows=5
+7005 //reg[0]+=5
+7201 // reg[2]+=1
+3210 // skip  next instruction if reg[2]==10
+1216
+1222 // infinite loop jumps to its own address
+
+
+
+// with memory
+200
+6000
+202
+6100
+204
+6200
+206
+f229
+208
+d015
+20a
+7005
+20c
+7201
+20e
+3208
+210
+1206
+212
+6000
+214
+6108
+216
+f229
+218
+d015
+21a
+7005
+21c
+7201
+21e
+3210
+220
+1216
+222
+1222
