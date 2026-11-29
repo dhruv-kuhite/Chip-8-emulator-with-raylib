@@ -20,7 +20,7 @@ Implemented a total of 8 CHIP-8 opcodes. Added hexadecimal font sprite data (`0â
 
 
 
-Update 1 :Successfully executing and rendering the IBM Logo ROM.
+### Update 1 :Successfully executing and rendering the IBM Logo ROM.
 
 **Result:**
 
