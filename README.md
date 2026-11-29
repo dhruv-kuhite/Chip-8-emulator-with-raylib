@@ -10,12 +10,18 @@ Check the **`/Docs`** folder for my handwritten notes. Everything I make in this
 ## CHIP-8 Emulator Current Update
 
 
-Update 2 :total 8 opcode implemented added sprite data in reserved memory , tested TestHexDigit.ch8 .
+### Update 2
 
-![Testing digits](images/Test Digit.png)
+Implemented a total of 8 CHIP-8 opcodes. Added hexadecimal font sprite data (`0–F`) to reserved memory and successfully tested using `TestHexDigit.ch8`.
+
+**Result:**
+
+![Testing hexadecimal digits](images/Test%20Digit.png)
 
 
 
 Update 1 :Successfully executing and rendering the IBM Logo ROM.
+
+**Result:**
 
 ![IBM Logo running on my CHIP-8 emulator](images/ibmLogoRom.png)
