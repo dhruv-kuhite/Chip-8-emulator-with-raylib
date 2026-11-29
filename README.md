@@ -16,7 +16,7 @@ Implemented a total of 8 CHIP-8 opcodes. Added hexadecimal font sprite data (`0â
 
 **Result:**
 
-![Testing hexadecimal digits](images/Test%20Digit.png)
+![Testing hexadecimal digits](images/Test%20DIgit.png)
 
 
 
